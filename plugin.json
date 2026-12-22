@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "local.linear",
+	"version": "0.1.0",
+	"title": "Linear",
+	"description": "Browse active Linear tickets by project in a session side pane."
+}

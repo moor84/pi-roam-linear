@@ -1,0 +1,210 @@
+.panel {
+	--line: color-mix(in srgb, currentColor 15%, transparent);
+	box-sizing: border-box;
+	height: 100%;
+	min-width: 0;
+	overflow: auto;
+	padding: 12px;
+	font-size: 13px;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+.panel :is(button, input, select) {
+	font: inherit;
+	color: inherit;
+	border: 1px solid var(--line);
+	border-radius: 7px;
+	padding: 5px 9px;
+	background: transparent;
+	box-sizing: border-box;
+}
+.panel :is(input, select) {
+	width: 100%;
+	margin-bottom: 8px;
+	padding: 7px 9px;
+}
+.panel option {
+	color: CanvasText;
+	background: Canvas;
+}
+.panel button {
+	cursor: pointer;
+	font-size: 12px;
+}
+.panel button + button {
+	float: right;
+	border-color: transparent;
+	opacity: 0.75;
+}
+.panel h3 {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 13px;
+	font-weight: 600;
+	margin: 18px 0 2px;
+}
+.group {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 8px;
+}
+.count {
+	font-size: 11px;
+	opacity: 0.7;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	padding: 0 5px;
+}
+.card {
+	position: relative;
+	display: grid;
+	gap: 7px;
+	padding: 11px 12px;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	background: color-mix(in srgb, currentColor 4%, transparent);
+}
+.card:hover,
+.panel button:hover {
+	background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.meta {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	font-size: 11px;
+	line-height: 1.4;
+}
+.id {
+	font-weight: 600;
+	opacity: 0.7;
+	letter-spacing: 0.03em;
+}
+.arrow {
+	margin-left: auto;
+	font-size: 15px;
+	opacity: 0.6;
+}
+.active,
+.todo {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 2px 7px;
+	border-radius: 20px;
+	font-weight: 500;
+}
+.active {
+	background: rgba(230, 161, 22, 0.15);
+}
+.todo {
+	background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.active::before,
+.todo::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	flex-shrink: 0;
+	box-sizing: border-box;
+	border-radius: 50%;
+	border: 1.5px solid currentColor;
+	opacity: 0.65;
+}
+.active::before {
+	background: #e8a52a;
+	border: none;
+	opacity: 1;
+}
+.panel .card button.link {
+	border: 0;
+	padding: 0;
+	text-align: left;
+	background: transparent;
+	cursor: pointer;
+	display: block;
+	color: inherit;
+	text-decoration: none;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.45;
+}
+.link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 10px;
+}
+.card:focus-within {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+.notice {
+	font-size: 12px;
+	line-height: 1.55;
+	padding: 11px 12px;
+	border-radius: 8px;
+	background: color-mix(in srgb, currentColor 5%, transparent);
+	margin: 4px 0 12px;
+}
+.notice p {
+	margin: 6px 0 0;
+	opacity: 0.85;
+}
+.panel button[type="submit"] {
+	width: 100%;
+	font-weight: 600;
+	background: color-mix(in srgb, currentColor 9%, transparent);
+	padding: 8px;
+}
+.confirm {
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	padding: 10px;
+	margin-bottom: 12px;
+}
+.hint {
+	font-size: 11px;
+	opacity: 0.7;
+	margin: -2px 0 10px;
+}
+
+.detail {
+	min-width: 0;
+	overflow-wrap: anywhere;
+	line-height: 1.55;
+	max-height: 70dvh;
+	overflow: auto;
+	padding: 2px 6px 12px 2px;
+	user-select: text;
+}
+.detail h2 {
+	font-size: 19px;
+	line-height: 1.35;
+	margin: 0 0 16px;
+	padding-bottom: 14px;
+	border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+.detail h2 a {
+	color: inherit;
+	text-decoration: none;
+}
+.detail h2 a:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.detail h2 span {
+	font-size: 15px;
+	opacity: 0.65;
+}
+.detail pre {
+	overflow: auto;
+}
+
+/* Only the backdrop paired with the Linear ticket sheet. Keep the dim layer. */
+[data-variant="blur"]:has(~ * [data-sheet-frame] .detail),
+dialog[data-sheet-frame]:has(.detail)::backdrop {
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
