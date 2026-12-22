@@ -2,6 +2,8 @@
 
 Browse [Linear](https://linear.app) issues alongside a Pi Roam conversation. Pick a Linear project once and the panel remembers it for other sessions in the same Pi project or working folder.
 
+<img src="docs/linear-panel.png" width="491" alt="Linear panel in Pi Roam showing the Agnes project with In Progress and Backlog ticket cards">
+
 ## Install
 
 With Pi Roam running and the `pi-roam` CLI on your path, clone the repository and install it as a local plugin:
